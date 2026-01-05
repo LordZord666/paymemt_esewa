@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Create eSewa payment method -->
+    <record id="payment_method_esewa" model="account.payment.method">
+        <field name="name">eSewa</field>
+        <field name="code">esewa</field>
+        <field name="payment_type">inbound</field>
+    </record>
+
+    <!-- Create eSewa provider -->
+    <record id="payment_provider_esewa" model="payment.provider">
+        <field name="name">eSewa</field>
+        <field name="code">esewa</field>
+        <field name="state">disabled</field>
+        <field name="sequence">10</field>
+        <field name="is_published">True</field>
+        <field name="allow_tokenization">False</field>
+        <field name="allow_express_checkout">False</field>
+        <field name="payment_method_ids" eval="[(4, ref('payment_esewa.payment_method_esewa'))]"/>
+    </record>
+
+    <!-- Inherit payment provider form - ODOO 19 COMPATIBLE -->
+    <record id="view_payment_provider_form_inherit_esewa" model="ir.ui.view">
+        <field name="name">payment.provider.form.inherit.esewa</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="account_payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='credentials']" position="after">
+                <page string="eSewa Configuration" name="esewa_config">
+                    <group string="API Credentials">
+                        <field name="esewa_merchant_code"/>
+                        <field name="esewa_secret_key" password="True"/>
+                        <field name="esewa_api_url"/>
+                        <field name="esewa_status_url"/>
+                    </group>
+                    
+                    <group string="Test Environment">
+                        <div class="alert alert-info">
+                            <strong>Test Credentials:</strong><br/>
+                            • Merchant Code: <strong>EPAYTEST</strong><br/>
+                            • Secret Key: <strong>8gBm/:&amp;EnhH.1/g(</strong><br/>
+                            • Test OTP: <strong>123456</strong><br/>
+                            • Test Amount: NPR 100<br/>
+                            • API URL: https://rc-epay.esewa.com.np/api/epay/main/v2/form
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
